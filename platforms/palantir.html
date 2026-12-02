@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Palantir AIP/Foundry Platform Guide — Ontology-grounded AI, AIP Logic, Agent Studio, palantir_models, FedRAMP High/IL4/IL5/IL6, Maven Smart System, and the $10B Army Enterprise Agreement.">
+  <meta name="description" content="Palantir AIP/Foundry Platform Guide — Ontology-grounded AI, AIP Logic, Agent Studio, palantir_models, FedRAMP High, DoD IL4/IL5, separately authorized classified deployments, Maven Smart System, and the $10B Army Enterprise Agreement.">
   <title>Palantir AIP/Foundry Guide — Federal DS Handbook</title>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <!-- UX-021: Theme init in <head> to prevent flash of wrong theme -->
@@ -93,10 +93,11 @@
     <div class="platform-hero" style="--platform-color: #1B2A4A">
       <div class="platform-eyebrow"><span class="platform-dot-large" aria-hidden="true"></span> Platform Guide</div>
       <h1 class="platform-hero-title">Palantir AIP / Foundry</h1>
-      <p class="platform-hero-desc">The enterprise data integration and operational AI platform — Ontology-grounded LLMs via AIP Logic, model-agnostic k-LLM architecture, FedRAMP High through IL6, the $10B Army Enterprise Agreement, and Maven Smart System as a Pentagon Program of Record.</p>
+      <p class="platform-hero-desc">The enterprise data integration and operational AI platform — Ontology-grounded LLMs via AIP Logic, model-agnostic k-LLM architecture, FedRAMP High, DoD IL4/IL5, separately authorized classified deployments, the $10B Army Enterprise Agreement, and Maven Smart System as a Pentagon Program of Record.</p>
       <div class="platform-tags">
         <span class="platform-tag-pill">FedRAMP High</span>
-        <span class="platform-tag-pill">DoD IL4 / IL5 / IL6</span>
+        <span class="platform-tag-pill">DoD IL4 / IL5</span>
+        <span class="platform-tag-pill">Classified: verify authorization</span>
         <span class="platform-tag-pill">AIP Logic</span>
         <span class="platform-tag-pill">Agent Studio</span>
         <span class="platform-tag-pill">Maven Smart System</span>
@@ -106,7 +107,7 @@
     <!-- UX-018: Converted to dl/dt/dd for semantic label-value pairs -->
     <dl class="platform-facts">
       <div class="platform-fact"><dt class="platform-fact-label">Authorization</dt><dd class="platform-fact-value">FedRAMP High (Dec 2024)</dd></div>
-      <div class="platform-fact"><dt class="platform-fact-label">DoD IL</dt><dd class="platform-fact-value">IL4, IL5, IL6</dd></div>
+      <div class="platform-fact"><dt class="platform-fact-label">DoD IL</dt><dd class="platform-fact-value">IL4, IL5; classified by authorization</dd></div>
       <div class="platform-fact"><dt class="platform-fact-label">Army Contract</dt><dd class="platform-fact-value">$10B / 10-year (Jul 2025)</dd></div>
       <div class="platform-fact"><dt class="platform-fact-label">FedStart Includes</dt><dd class="platform-fact-value">Claude (Apr 2025)</dd></div>
       <div class="platform-fact"><dt class="platform-fact-label">Maven Status</dt><dd class="platform-fact-value">Pentagon POR (Mar 2026)</dd></div>
@@ -153,12 +154,12 @@ graph TD
 
           <h2 id="getting-access">Getting Access</h2>
 
-          <h3 id="authorization-levels">FedRAMP, IL4/IL5/IL6</h3>
+          <h3 id="authorization-levels">FedRAMP, IL4/IL5, and classified deployments</h3>
           <p>In December 2024, Palantir received FedRAMP High Baseline Authorization for its full product suite under the Palantir Federal Cloud Service (PFCS). This single authorization covers AIP, Apollo, Foundry, Gotham, FedStart, and Mission Manager.</p>
           <ul>
             <li><strong>IL4</strong> covers Controlled Unclassified Information — most acquisition data, contractor-sensitive data, some personnel records. IL4 runs on Azure Government.</li>
             <li><strong>IL5</strong> covers National Security Systems data that is unclassified but sensitive. Also runs on Azure Government.</li>
-            <li><strong>IL6</strong> covers Secret-level classified data. The August 2024 Palantir-Microsoft partnership made Palantir the first industry partner to deploy Azure OpenAI Service in Azure Government Top Secret (IL6).</li>
+            <li><strong>IL6</strong> covers classified data up to Secret. Public reporting describes Palantir and Microsoft bringing Azure OpenAI Service into Azure Government Top Secret environments after their August 2024 partnership. That is vendor reporting about a deployment path, not authorization for your data, model, or tenant.</li>
           </ul>
 
           <h3 id="fedstart">The FedStart Program</h3>
@@ -321,7 +322,7 @@ flowchart TD
               <tbody>
                 <tr><td>Core metaphor</td><td>Ontology (semantic objects, actions)</td><td>Lakehouse (Delta tables, open format)</td><td>BI and ETL</td><td>DoN enterprise data environment</td></tr>
                 <tr><td>Primary strength</td><td>Operational AI deployment</td><td>Model building and training at scale</td><td>Analytics and data integration</td><td>DON-specific data governance</td></tr>
-                <tr><td>Authorization</td><td>FedRAMP High, IL4/IL5/IL6</td><td>FedRAMP High, DoD IL5</td><td>FedRAMP Moderate, IL2/IL4</td><td>DON-specific (NIPRNET/SIPRNET/JWICS)</td></tr>
+                <tr><td>Authorization</td><td>FedRAMP High, IL4/IL5; classified by authorization</td><td>FedRAMP High, DoD IL5</td><td>FedRAMP Moderate, IL2/IL4</td><td>DON-specific (NIPRNET/SIPRNET/JWICS)</td></tr>
                 <tr><td>LLM integration</td><td>AIP (native, Ontology-grounded)</td><td>Mosaic AI</td><td>Limited (Qlik Answers)</td><td>Limited</td></tr>
                 <tr><td>No-code tools</td><td>Strong (Pipeline Builder, AIP Logic)</td><td>Primarily notebook-based</td><td>Strong (Qlik Sense)</td><td>Limited</td></tr>
                 <tr><td>Scale for model training</td><td>Moderate</td><td>Excellent (Spark at scale)</td><td>Not applicable</td><td>Limited</td></tr>
@@ -367,7 +368,7 @@ flowchart TD
               <tbody>
                 <tr><td>Do you need to deploy AI into operational workflows (not just analysis)?</td><td>Foundry/AIP is well-suited</td><td>Consider whether a simpler BI platform covers the need</td></tr>
                 <tr><td>Does your data have complex entity relationships that benefit from semantic modeling?</td><td>The Ontology is worth the investment</td><td>You may be over-engineering with Foundry</td></tr>
-                <tr><td>Do you need FedRAMP High or IL5/IL6 authorization?</td><td>Foundry covers this; check your specific ATO</td><td>Simpler platforms may work</td></tr>
+                <tr><td>Do you need FedRAMP High, IL5, or a classified deployment authorization?</td><td>Foundry covers this; check your specific ATO</td><td>Simpler platforms may work</td></tr>
                 <tr><td>Do you have Databricks data assets you need to surface without ETL?</td><td>Use Unity Catalog Virtual Tables integration</td><td>Standard Pipeline Builder connectors</td></tr>
                 <tr><td>Do you need LLMs grounded in your specific operational data?</td><td>AIP Logic + Ontology is the right architecture</td><td>Generic LLM APIs without grounding will hallucinate</td></tr>
               </tbody>

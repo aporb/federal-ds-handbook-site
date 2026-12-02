@@ -189,14 +189,14 @@
           <p>What it checks:</p>
           <ul>
             <li>No hardcoded credentials &mdash; must use env vars or platform secret management</li>
-            <li>No external API calls with government data at IL4+</li>
-            <li>Self-hosted models only at IL4+ for inference and embeddings</li>
+            <li>No nonpublic data sent to an unapproved endpoint</li>
+            <li>Inference and embedding endpoints approved for the data and boundary; self-hosting alone is not authorization</li>
             <li>AES-256 at rest, TLS 1.3 in transit</li>
             <li>CAC/PIV authentication &mdash; no username/password auth</li>
             <li>RBAC with least privilege</li>
             <li>Audit logging for all data access and model inference</li>
             <li>Model cards required for production ML models</li>
-            <li>Bias audit required before deploying classifiers</li>
+            <li>Bias testing required by the governing program review, with quantitative results</li>
             <li>NIST AI RMF documentation for AI systems</li>
           </ul>
 
@@ -211,17 +211,17 @@
 
 | # | Finding                          | Severity | Standard    | Remediation                    |
 |---|----------------------------------|----------|-------------|--------------------------------|
-| 1 | External API call at IL4         | Critical | FedRAMP     | Use self-hosted model endpoint |
+| 1 | Nonpublic data sent to an unapproved endpoint | Critical | Data handling | Use an approved endpoint |
 | 2 | No audit logging on predictions  | High     | NIST 800-53 | Add audit_log() after infer()  |
 | 3 | Missing model card               | Medium   | DoD AI      | Generate via ch12 template     |
 
 ### Priority Fixes
-1. Replace api.openai.com call with self-hosted endpoint (see ch13 RAG pipeline)
+1. Replace the api.openai.com call with an approved endpoint (see ch13 RAG pipeline)
 2. Add audit logging to inference function (see security-compliance/audit/)</code></pre>
           </div>
 
           <div class="callout callout-note">
-            <p><strong>Severity levels:</strong> Critical = data leaks across classification boundaries or credentials exposed. High = missing encryption, hardcoded credentials, external API calls with government data. Medium = incomplete RBAC, missing model cards. Low = style issues, missing docstring headers.</p>
+            <p><strong>Severity levels:</strong> Critical = data crossing an unauthorized classification boundary or exposed credentials. High = missing encryption, hardcoded credentials, nonpublic data sent to an unapproved endpoint. Medium = incomplete access control, missing model documentation. Low = style issues, missing docstring headers. These are advisory findings, not a certification.</p>
           </div>
 
           <h3 id="generate-federal-code"><code>/generate-federal-code</code></h3>
@@ -247,11 +247,11 @@ Usage: [exactly how to run it]
             <li><strong>Databricks</strong>: SparkSession pre-initialized, no pip install in cells, <code>dbutils.secrets</code> for credentials, Unity Catalog for governance</li>
             <li><strong>Foundry</strong>: <code>palantir_models</code> for model publishing, <code>@transform_df</code> decorators for pipelines, no direct file I/O</li>
             <li><strong>Advana / Navy Jupiter</strong>: JupyterHub on shared cluster, conda environments only, no sudo</li>
-            <li><strong>All platforms at IL4+</strong>: No external API calls, self-hosted models and embeddings only, data stays within classification boundary</li>
+            <li><strong>Approved endpoints only</strong>: no nonpublic data sent to an unapproved endpoint, and no inference or embedding service used without confirming the exact offering, region or network, and system authorization. Self-hosting alone does not authorize a model</li>
           </ul>
 
           <div class="callout callout-warning">
-            <p>At IL4 and above, the command will never generate code that calls external APIs (OpenAI, Anthropic hosted, HuggingFace Inference). All model inference and embedding generation must use self-hosted or platform-provided endpoints.</p>
+            <p>At IL4 and above, the command will not generate code that sends nonpublic data to an unapproved endpoint. It requires an explicitly approved endpoint or a reviewed self-hosted deployment; self-hosting alone is not authorization.</p>
           </div>
 
           <h3 id="teach"><code>/teach</code></h3>
