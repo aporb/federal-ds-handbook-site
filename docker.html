@@ -313,7 +313,7 @@ python scripts/check_handbook.py</code></pre>
           <p>See <code>env-example.txt</code> in the repo root for a fully commented reference of every available variable.</p>
 
           <h2 id="architecture">Architecture</h2>
-          <p>Nginx sits at the edge and routes inbound requests. Jupyter and MLflow are the primary workload services. Prometheus scrapes metrics from all services; Grafana reads from Prometheus. CAC Auth connects through Nginx for auth-gated endpoints.</p>
+          <p>Nginx sits at the edge and routes inbound requests for the services it proxies. Jupyter and MLflow are the primary workload services. Prometheus scrapes the targets in its configuration; Grafana reads from Prometheus. CAC Auth is a standalone simulator on port 8001 and is not wired through Nginx in this reference stack.</p>
 
           <div class="mermaid-wrapper">
             <div class="mermaid">
@@ -328,9 +328,9 @@ graph LR
   F --> B
   F --> C
   G[Grafana :3000] --> F
-  H[CAC Auth :8001] --> E
+  H[CAC Auth :8001]
             </div>
-            <p class="mermaid-caption">Service topology. Nginx is the single ingress point. Prometheus scrapes all services; Grafana visualizes the metrics. CAC Auth chains through Nginx for auth-gated request flows.</p>
+            <p class="mermaid-caption">Service topology. Nginx is the single ingress point for the services it proxies. Prometheus scrapes the targets in its configuration; Grafana visualizes the metrics. CAC Auth is a standalone simulator, not an authentication authority.</p>
           </div>
 
           <h2 id="limitations">Limitations</h2>
