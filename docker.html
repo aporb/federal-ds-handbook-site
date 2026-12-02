@@ -244,7 +244,7 @@ docker compose -p fdsh-learning -f compose.learning.yml --profile learning down<
             <div class="docker-service-card">
               <div class="service-name">CAC Auth</div>
               <div class="service-desc">Smart card authentication simulator. It does not establish a real clearance or identity assurance</div>
-              <div class="service-port">Port 8443</div>
+              <div class="service-port">Port 8001</div>
             </div>
 
             <div class="docker-service-card">
@@ -328,7 +328,7 @@ graph LR
   F --> B
   F --> C
   G[Grafana :3000] --> F
-  H[CAC Auth :8443] --> E
+  H[CAC Auth :8001] --> E
             </div>
             <p class="mermaid-caption">Service topology. Nginx is the single ingress point. Prometheus scrapes all services; Grafana visualizes the metrics. CAC Auth chains through Nginx for auth-gated request flows.</p>
           </div>
