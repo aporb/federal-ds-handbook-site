@@ -12,12 +12,14 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+EXPECTED_HTML_FILES = 24
 CDN_HOSTS = ("cdn.jsdelivr.net", "cdnjs.cloudflare.com")
 RETIRED = (
     "production-grade security framework",
     "tamper-proof audit trail",
     "FIPS 140-2 encryption",
     "expected early 2027",
+    "JWICS expected 2027",
     "8 services",
     "preventing hallucination by design",
 )
@@ -27,12 +29,15 @@ class Collector(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.ids = set()
+        self.id_counts = Counter()
         self.links = []
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
         if "id" in attributes:
-            self.ids.add(attributes["id"])
+            tag_id = attributes["id"]
+            self.ids.add(tag_id)
+            self.id_counts[tag_id] += 1
         for name in ("href", "src"):
             value = attributes.get(name)
             if value:
@@ -51,8 +56,7 @@ def main():
         collector = Collector()
         collector.feed(page.read_text())
         parsed[page] = collector
-        duplicates = [i for i, n in Counter(
-            tag_id for tag_id in collector.ids).items() if n > 1]
+        duplicates = [i for i, n in collector.id_counts.items() if n > 1]
         if duplicates:
             failures.append(f"{page.relative_to(ROOT)}: duplicate ids {duplicates}")
 
@@ -89,6 +93,9 @@ def main():
     reader_pages = [p for p in documents if "template" not in p.name]
     print(f"HTML files: {len(documents)} ({len(reader_pages)} reader pages, "
           f"{len(documents) - len(reader_pages)} templates)")
+    if len(documents) != EXPECTED_HTML_FILES:
+        failures.append(
+            f"expected {EXPECTED_HTML_FILES} HTML files, found {len(documents)}")
     for failure in failures:
         print("FAIL", failure, file=sys.stderr)
     if failures:
